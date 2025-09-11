@@ -156,7 +156,7 @@ class BuiltinTemplateLoader(TemplateBridge, BaseLoader):
             self.environment.install_gettext_translations(
                 builder.app.translator)
 
-    def render(self, template, context):
+    def render(self, template, context):  # type: ignore[override]
         return self.environment.get_template(template).render(context)
 
     def render_string(self, source, context):
